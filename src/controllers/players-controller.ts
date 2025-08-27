@@ -3,6 +3,5 @@ import { getPlayerService } from "../services/players-services";
 
 export const getPlayer = async (req: Request, res: Response) => {
   const httpResponse = await getPlayerService();
-  httpResponse;
   res.status(httpResponse.statusCode).json(httpResponse.body);
 };
