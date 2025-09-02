@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import * as PlayerService from "../services/players-services";
+import { noContent } from "../utils/http-helper";
 
 export const getPlayer = async (req: Request, res: Response) => {
   const httpResponse = await PlayerService.getPlayerService();
@@ -12,4 +13,11 @@ export const getPlayerById = async (req: Request, res: Response) => {
   res.status(httpResponse.statusCode).json(httpResponse.body);
 };
 
-export const postPlayer = async (req: Request, res: Response) => {};
+export const postPlayer = async (req: Request, res: Response) => {
+  const bodyValue = req.body;
+  const httpResponse = await PlayerService.createPlayerService(bodyValue);
+
+  if (httpResponse) {
+    res.status(httpResponse.statusCode).json(httpResponse.body);
+  }
+};
