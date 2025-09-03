@@ -40,3 +40,11 @@ export const createPlayerService = async (player: PlayerModel) => {
 
   return response;
 };
+
+export const deletePlayerService = async (id: number) => {
+  let response = null;
+  await PlayerRepostory.deletePlayerById(id);
+
+  response = await HttpResponse.ok({ message: "deleted" });
+  return response;
+};
