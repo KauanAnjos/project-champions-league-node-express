@@ -7,7 +7,7 @@ export const getPlayerService = async () => {
   let data = await PlayerRepostory.findAllPlayers();
   let response = null;
 
-  if (data) {
+  if (Object.keys(data).length !== 0) {
     response = await HttpResponse.ok(data);
   } else {
     response = await HttpResponse.noContent();
